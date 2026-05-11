@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sampler</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      background: #0f1115;
+      color: white;
+      min-height: 100vh;
+      padding: 40px;
+      background-image:
+        radial-gradient(circle at top left, rgba(0,255,180,0.12), transparent 300px),
+        radial-gradient(circle at bottom right, rgba(0,140,255,0.12), transparent 300px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #00ffb7, #00a2ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: #9ca3af;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .instructions {
+      margin-bottom: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 18px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .link-display {
+      margin-bottom: 28px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,255,183,0.2);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .link-title {
+      color: #00ffb7;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .link-text {
+      color: #d1d5db;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .pad {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 24px;
+      transition: 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pad:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,255,183,0.4);
+      box-shadow: 0 10px 30px rgba(0,255,183,0.15);
+    }
+
+    .pad:active {
+      transform: scale(0.97);
+    }
+
+    .key {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.08);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+
+    .sample-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .sample-type {
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+
+    .footer {
+      margin-top: 40px;
+      color: #6b7280;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="topbar">
+      <div>
+        <div class="logo">Sampler</div>
+        <div class="subtitle">
+          Professional browser-based drum & SFX sampler
+        </div>
+      </div>
+    </div>
+
+    <div class="instructions">
+      Welcome to Sampler!
+      <br><br>
+      Press the keyboard key or click the pad to play the sound.
+    </div>
+
+    <div class="link-display">
+      <div class="link-title">
+        Current Sample Link
+      </div>
+
+      <div class="link-text" id="currentLink">
+        No sample played yet.
+      </div>
+    </div>
+
+    <div class="grid" id="padGrid"></div>
+
+    <div class="footer">
+      Sampler • Made for music production
+    </div>
+
+  </div>
+
+  <script>
+
+    /*
+      =======================================
+      ADD YOUR SAMPLES HERE
+      =======================================
+    */
+
+    const samples = [
+
+  {
+    name: "Dubstep Snare",
+    type: "Drum",
+    key: "Q",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/dragon-studio-dubstep-snare-04-447490.mp3"
+  },
+
+  {
+    name: "707 Crash",
+    type: "Drum",
+    key: "W",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/11325622-tr707-crash-cymbal-241376.mp3"
+  },
+
+  {
+    name: "Kick Drum",
+    type: "Drum",
+    key: "E",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/awesome-kick-drum-41824.mp3"
+  },
+
+  {
+    name: "Anvil",
+    type: "SFX",
+    key: "R",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/Anvil_land_delayless.wav"
+  },
+
+  {
+    name: "Vinyl Crackle",
+    type: "Texture",
+    key: "T",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/vinyl-crackle-periodic-noise-1-434727.mp3"
+  },
+
+  {
+    name: "Computer Hum",
+    type: "Ambient",
+    key: "Y",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/noisy-computer-hum-34737.mp3"
+  },
+
+  {
+    name: "Orchestra Hit",
+    type: "SFX",
+    key: "U",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/orchestra-hit-240475.mp3"
+  },
+
+  {
+    name: "Fahhhhh",
+    type: "Vocal",
+    key: "I",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/fahhhhh-delayless.wav"
+  },
+
+  {
+    name: "Reverse Cymbal",
+    type: "FX",
+    key: "O",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/reverse-cymbal-sound-effect-239951.mp3"
+  },
+
+  {
+    name: "Open Hi-Hat",
+    type: "Drum",
+    key: "P",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/open-hi-hat-431740.mp3"
+  },
+
+  {
+    name: "Closed Hi-Hat",
+    type: "Drum",
+    key: "A",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/closed-hi-hat-drum-426040.mp3"
+  },
+
+  {
+    name: "Phonk Cowbell",
+    type: "Melodic",
+    key: "S",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/phonk-cowbell-1-200542.mp3"
+  },
+
+  {
+    name: "Synth Cowbell",
+    type: "Melodic",
+    key: "D",
+    file: "https://file.garden/Z_Zkhskjxktxt43S/Samples/synthcowbell-182150.mp3"
+  }
+
+];
+
+    /*
+      =======================================
+      WEBSITE LOGIC
+      =======================================
+    */
+
+    const padGrid = document.getElementById("padGrid");
+    const currentLink = document.getElementById("currentLink");
+
+    function playSample(sample) {
+
+      const audio = new Audio(sample.file);
+
+      audio.currentTime = 0;
+      audio.play();
+
+      currentLink.textContent = sample.file;
+
+    }
+
+    samples.forEach(sample => {
+
+      const pad = document.createElement("div");
+      pad.className = "pad";
+
+      pad.innerHTML = `
+        <div class="key">${sample.key}</div>
+
+        <div class="sample-name">
+          ${sample.name}
+        </div>
+
+        <div class="sample-type">
+          ${sample.type}
+        </div>
+      `;
+
+      pad.addEventListener("click", () => {
+        playSample(sample);
+      });
+
+      padGrid.appendChild(pad);
+
+    });
+
+    document.addEventListener("keydown", (e) => {
+
+      const sample = samples.find(
+        s => s.key.toLowerCase() === e.key.toLowerCase()
+      );
+
+      if (sample) {
+        playSample(sample);
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
